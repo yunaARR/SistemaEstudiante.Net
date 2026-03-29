@@ -1,0 +1,89 @@
+﻿@using SistemaEstudiantes.Datos.Contantes
+@model SistemaEstudiantes.Datos.Models.Usuarios
+
+@{
+    ViewData["Title"] = "Crear Usuario";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+
+            <div class="card shadow-lg border-0 rounded-4">
+                <div class="card-header bg-dark text-white text-center rounded-top-4">
+                    <h4 class="mb-0">
+                        <i class="fa-solid fa-user-plus"></i> Crear Usuario
+                    </h4>
+                </div>
+
+                <div class="card-body p-4">
+
+                    <form asp-action="Create" method="post">
+                        @Html.AntiForgeryToken()
+
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger d-none"></div>
+
+                        <div class="row g-3">
+
+                            <div class="col-md-6">
+                                <label asp-for="NombreUsuario" class="form-label fw-semibold"></label>
+                                <input asp-for="NombreUsuario" class="form-control" placeholder="Ingrese el nombre de usuario" />
+                                <span asp-validation-for="NombreUsuario" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="Email" class="form-label fw-semibold"></label>
+                                <input asp-for="Email" class="form-control" placeholder="Ingrese el correo electrónico" />
+                                <span asp-validation-for="Email" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="Telefono" class="form-label fw-semibold"></label>
+                                <input asp-for="Telefono" class="form-control" placeholder="Ingrese el teléfono" />
+                                <span asp-validation-for="Telefono" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="ClaveHash" class="form-label fw-semibold">Contraseña</label>
+                                <input asp-for="ClaveHash" type="password" class="form-control" placeholder="Ingrese la contraseña" />
+                                <span asp-validation-for="ClaveHash" class="text-danger"></span>
+                            </div>
+
+                        </div>
+                        <!--Autorizacion-->
+                        @if (User.IsInRole(CNT.Administrador))
+                        {
+                            @*                        selector de Roles
+ *@
+                            <div class="form-group row">
+                                <div class="col-6"><h4>Seleccionar Rol de usuario</h4></div>
+                                <div class="col-5">
+                                    <input type="radio" name="radUsuarioRole" value="@CNT.Administrador" /> @CNT.Administrador
+                                    <input type="radio" name="radUsuarioRole" value="@CNT.Registrar" /> @CNT.Registrar
+                                </div>
+
+
+
+
+                            </div>
+                        }
+
+
+                        <hr class="my-4" />
+
+                        <div class="d-flex justify-content-end gap-2">
+                          
+
+                            <button type="submit" class="btn btn-success px-4 shadow-sm">
+                                <i class="fa-solid fa-check"></i> Crear Usuario
+                            </button>
+                        </div>
+
+                    </form>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>

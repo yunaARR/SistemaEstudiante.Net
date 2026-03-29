@@ -1,0 +1,135 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - SistemaEstudiantes.Net</title>
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap5.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/SistemaEstudiantes.Net.styles.css" asp-append-version="true" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet" />
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-sm navbar-light bg-white border-bottom box-shadow mb-3">
+            <div class="container-fluid">
+                <a class="navbar-brand" asp-controller="Home" asp-action="Index">
+                    SistemaEstudiantes.Net
+                </a>
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#navbarContent"
+                        aria-controls="navbarContent"
+                        aria-expanded="false"
+                        aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="navbarContent">
+                    <ul class="navbar-nav me-auto mb-2 mb-sm-0">
+
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Estudiantes" asp-action="Index">
+                                Estudiantes
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Representantes" asp-action="Index">
+                                Padres o Tutor
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Profesores" asp-action="Index">
+                                Profesores
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Sliders" asp-action="Index">
+                                Sliders
+                            </a>
+                        </li>
+
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle"
+                               href="#"
+                               id="opcionesDropdown"
+                               role="button"
+                               data-bs-toggle="dropdown">
+                                Opciones
+                            </a>
+                            <ul class="dropdown-menu" aria-labelledby="opcionesDropdown">
+                                <li>
+                                    <a class="dropdown-item" asp-controller="Materias" asp-action="Index">
+                                        Materias
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item" asp-controller="Inscripciones" asp-action="Index">
+                                        Inscripciones
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item" asp-controller="Cursos" asp-action="Index">
+                                        Cursos
+                                    </a>
+                                </li>
+                              
+                            </ul>
+                        </li>
+                    </ul>
+
+                    <!-- Usuarios -->
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle"
+                               href="#"
+                               id="usuariosDropdown"
+                               role="button"
+                               data-bs-toggle="dropdown">
+                                <i class="fa-solid fa-user"></i> Usuarios
+                            </a>
+
+                            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="usuariosDropdown">
+                                <li>
+                                    <a class="dropdown-item" asp-controller="Usuarios" asp-action="Sesion">
+                                        <i class="fa-solid fa-right-to-bracket"></i> Iniciar Sesión
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item" asp-controller="Usuarios" asp-action="Create">
+                                        <i class="fa-solid fa-user-plus"></i> Registrarse
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+                    </ul>
+
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="border-top footer text-muted">
+        <div class="container">
+            &copy; 2025 - SistemaEstudiantes.Net -
+            <a asp-controller="Home" asp-action="Privacy">Privacy</a>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

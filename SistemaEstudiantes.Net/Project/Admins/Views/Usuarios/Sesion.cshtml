@@ -1,0 +1,65 @@
+﻿@model SistemaEstudiantes.Datos.Models.Usuarios
+
+@{
+    ViewData["Title"] = "Iniciar Sesión";
+}
+
+<div class="container d-flex justify-content-center align-items-center min-vh-100">
+    <div class="card shadow-lg p-4" style="max-width: 420px; width: 100%; border-radius: 15px;">
+
+        <!-- Título -->
+        <div class="text-center mb-4">
+            <i class="fa-solid fa-user-lock fa-3x text-primary mb-2"></i>
+            <h3 class="fw-bold">Iniciar Sesión</h3>
+            <p class="text-muted">Accede a tu cuenta</p>
+        </div>
+
+        <!-- FORM -->
+        <form asp-action="Sesion" method="post">
+
+            <!-- Email -->
+            <div class="mb-3">
+                <label asp-for="Email" class="form-label fw-semibold"></label>
+                <div class="input-group">
+                    <span class="input-group-text">
+                        <i class="fa-solid fa-envelope"></i>
+                    </span>
+                    <input asp-for="Email" class="form-control" placeholder="correo@ejemplo.com" />
+                </div>
+                <span asp-validation-for="Email" class="text-danger small"></span>
+            </div>
+
+            <!-- Clave -->
+            <div class="mb-3">
+                <label asp-for="ClaveHash" class="form-label fw-semibold"></label>
+                <div class="input-group">
+                    <span class="input-group-text">
+                        <i class="fa-solid fa-lock"></i>
+                    </span>
+                    <input asp-for="ClaveHash" type="password" class="form-control" placeholder="••••••••" />
+                </div>
+                <span asp-validation-for="ClaveHash" class="text-danger small"></span>
+            </div>
+
+            <!-- Botón Login -->
+            <div class="d-grid mt-4">
+                <button type="submit" class="btn btn-primary btn-lg">
+                    <i class="fa-solid fa-right-to-bracket"></i> Iniciar Sesión
+                </button>
+            </div>
+
+        </form>
+
+        <!-- Divider -->
+        <hr class="my-4">
+
+        <!-- Registro -->
+        <div class="text-center">
+            <p class="mb-2">¿No tienes una cuenta?</p>
+            <a asp-action="Create" class="btn btn-outline-success w-100">
+                <i class="fa-solid fa-user-plus"></i> Registrarse
+            </a>
+        </div>
+
+    </div>
+</div>

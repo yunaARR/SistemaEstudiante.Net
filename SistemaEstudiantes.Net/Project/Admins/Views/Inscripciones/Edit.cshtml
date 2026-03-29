@@ -1,0 +1,81 @@
+﻿@model SistemaEstudiantes.Datos.ViewModels.InscripcionesVM
+
+@{
+    ViewData["Title"] = "Editar Inscripción";
+}
+
+<h2 class="text-center mb-4">Editar Inscripción</h2>
+
+<div class="row justify-content-center">
+    <div class="col-md-10">
+        <div class="card shadow">
+            <div class="card-header bg-dark text-white text-center">
+                <h4>Editar Estudiante Inscrito</h4>
+            </div>
+
+            <div class="card-body">
+                <form asp-action="Edit" method="post">
+
+                    <!-- CAMPOS OCULTOS OBLIGATORIOS -->
+                    <input type="hidden" asp-for="Inscripciones.IdInscripcion" />
+                    <input type="hidden" asp-for="Inscripciones.FechaInscripcion" />
+
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label">Estudiante</label>
+                            @Html.DropDownListFor(
+                            m => m.Inscripciones.IdEstudiantes,
+                                                        Model.ListaDeEstudiantes,
+                                                        "-- Seleccione Estudiante --",
+                                                        new { @class = "form-select" }
+                                                        )
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">Curso</label>
+                            @Html.DropDownListFor(
+                                                        m => m.Inscripciones.IdGrado,
+                                                        Model.ListaDeCursos,
+                                                        "-- Seleccione Curso --",
+                                                        new { @class = "form-select" }
+                                                        )
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Año Escolar</label>
+                        <input asp-for="Inscripciones.AnoEscolar"
+                               type="number"
+                               class="form-control"
+                               min="2000"
+                               max="2100" />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Fecha de Inscripción</label>
+                        <input type="text"
+                               class="form-control"
+                               value="@Model.Inscripciones.FechaInscripcion.ToString("yyyy-MM-dd HH:mm")"
+                               readonly />
+                    </div>
+
+                    <div class="form-check mb-4">
+                        <input class="form-check-input" asp-for="Inscripciones.Estado" />
+                        <label class="form-check-label">Activo</label>
+                    </div>
+
+                    <div class="text-center">
+                        <button type="submit" class="btn btn-success px-5">
+                            Guardar Cambios
+                        </button>
+                        <a asp-action="Index" class="btn btn-secondary ms-2">
+                            Cancelar
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

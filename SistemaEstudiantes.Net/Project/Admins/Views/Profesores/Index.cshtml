@@ -1,0 +1,52 @@
+﻿ @model SistemaEstudiantes.Datos.Models.Profesores
+@{
+    ViewData["Title"] = "Lista de Profesores";
+}
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="text-primary fw-bold">
+            <i class="fa-solid fa-users"></i> Lista de Profesores
+        </h2>
+
+        <a asp-action="Create" class="btn btn-success shadow-sm px-4">
+            <i class="fa-solid fa-plus"></i> Crear Profesor
+        </a>
+    </div>
+
+    <!-- TARJETA CONTENEDORA -->
+    <div class="card shadow-sm border-0">
+        <div class="card-body">
+
+            <table id="tblProfesores" class="table table-hover table-bordered text-center" style="width:100%">
+                <thead class="table-dark">
+                    <tr>
+                        <th>ID</th>
+                        <th>Nombre</th>
+                        <th>Apellido</th>
+                        <th>Teléfono</th>
+                        <th>Correo</th>
+                        <th>Especialidad</th>
+                        <th>Dirección</th>
+                        <th>Fecha de Contratacion</th>
+                        <th>Estado</th>
+                        <th>Acciones</th>
+
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @* DataTables cargará los datos aquí *@
+                </tbody>
+            </table>
+
+        </div>
+    </div>
+
+</div>
+
+@section Scripts {
+    <script src="https://cdn.datatables.net/2.0.0/js/dataTables.min.js"></script>
+    <script asp-append-version="true" src="~/js/Profesores.js"></script>
+}

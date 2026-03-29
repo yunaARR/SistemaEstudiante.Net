@@ -1,0 +1,74 @@
+﻿@using SistemaEstudiantes.Datos
+@model SistemaEstudiantes.Datos.Models.Sliders
+@{
+    ViewData["Title"] = "Cursos";
+}
+
+
+<div class="container mt-4">
+
+    <!-- TÍTULO Y BOTÓN SUPERIOR -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="text-primary fw-bold">
+            <i class="fa-solid fa-users"></i>Slider
+        </h2>
+
+        <a asp-action="Create" class="btn btn-success shadow-sm px-4">
+            <i class="fa-solid fa-plus"></i> Agregar Slider
+        </a>
+    </div>
+
+    <!-- TARJETA CONTENEDORA -->
+    <div class="card shadow-sm border-0">
+        <div class="card-body">
+
+            <table id="tblSliders" class="table table-hover table-bordered text-center" style="width:100%">
+                <thead class="table-dark">
+                    <tr>
+                        <th>ID</th>
+                        <th>Nombre</th>
+                        <th>Imagen</th>
+                        <th>Estado</th>
+                      
+
+
+
+                        <th>Acciones</th>
+                </thead>
+                <tbody></tbody>
+            </table>
+
+            <tbody>
+                @* DataTables cargará los datos aquí *@
+            </tbody>
+            </table>
+
+        </div>
+    </div>
+
+</div>
+
+@section Scripts {
+    <script src="https://cdn.datatables.net/2.0.0/js/dataTables.min.js"></script>
+    <script asp-append-version="true" src="~/js/Sliders.js"></script>
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

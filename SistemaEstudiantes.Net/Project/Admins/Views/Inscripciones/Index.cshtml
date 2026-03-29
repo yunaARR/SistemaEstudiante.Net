@@ -1,0 +1,46 @@
+﻿@model SistemaEstudiantes.Datos.Models.Inscripciones
+@{
+    ViewData["Title"] = "Lista de Inscripciones";
+}
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="text-primary fw-bold">
+            <i class="fa-solid fa-users"></i> Inscritos
+        </h2>
+
+        <a asp-action="Create" class="btn btn-success shadow-sm px-4">
+            <i class="fa-solid fa-plus"></i>Inscribir Estudiante
+        </a>
+    </div>
+
+    <!-- TARJETA CONTENEDORA -->
+    <div class="card shadow-sm border-0">
+        <div class="card-body">
+
+            <table id="tblInscripciones" class="table table-hover table-bordered text-center">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Id</th>
+                        <th>Estudiante</th>
+                        <th>Grado</th>
+                        <th>Año Escolar</th>
+                        <th>Fecha</th>
+                        <th>Estado</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+            </table>
+
+
+
+        </div>
+    </div>
+
+</div>
+
+@section Scripts {
+    <script src="https://cdn.datatables.net/2.0.0/js/dataTables.min.js"></script>
+    <script asp-append-version="true" src="~/js/Inscripciones.js"></script>
+}

@@ -1,0 +1,76 @@
+﻿@model SistemaEstudiantes.Datos.ViewModels.CursosVM
+
+
+@{
+    ViewData["Title"] = "Agregar Nuevo Curso";
+}
+
+<h1 class="text-center mb-4">Registro de Curso (.NET 8 MVC)</h1>
+
+<div class="row justify-content-center">
+    <div class="col-md-10">
+        <div class="card shadow-sm">
+            <div class="card-header bg-dark text-center text-white">
+                <h3 class="m-0"><strong>Agregar Nuevo Curso</strong></h3>
+            </div>
+
+            <div class="card-body">
+                <form asp-action="Create" method="post">
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                      
+                    <div class="row g-3">
+
+                        <!-- PROFESOR -->
+                   <div class="col-md-6">
+                            <label class="form-label">Profesor</label>
+                            @Html.DropDownListFor(
+                            m => m.Cursos.IdProfesorGuia,
+                                                        Model.Listadeprofesores,
+                                                        "- Por favor seleccione profesor -",
+                                                        new { @class = "form-select" }
+                                                        )
+                            <span asp-validation-for="Cursos.IdProfesorGuia" class="text-danger"></span> 
+                        </div>
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label asp-for="Cursos.NombreGrado" class="form-label"></label>
+                            <input asp-for="Cursos.NombreGrado" class="form-control" placeholder="Ingresa el nombre" />
+                            <span asp-validation-for="Cursos.NombreGrado" class="text-danger"></span>
+                        </div>
+
+
+                        <div class="col-md-12">
+                            <label asp-for="Cursos.Nivel" class="form-label fw-semibold"></label>
+                            <select asp-for="Cursos.Nivel" class="form-select">
+                                <option value="">Seleccione el nivel académico</option>
+                                <option>Inicial</option>
+                                <option>Primaria</option>
+                                <option>Secundaria</option>
+                                <option>Superior</option>
+                                <option>Universitario</option>
+                            </select>
+                            <span asp-validation-for="Cursos.Nivel" class="text-danger"></span>
+                        </div> 
+                  
+
+
+
+                        @* Campos faltantes
+                        @* Estado y UrlImagen *@
+                    </div>
+
+                    <div class="text-center mt-4">
+                        <button type="submit" class="btn btn-success px-5">
+                            <i class="fa-solid fa-person"></i> Crear Materia
+                        </button>
+                    </div>
+                </form>
+
+                <div class="mt-3">
+                    <a class="btn btn-secondary" asp-controller="Cursos" asp-action="Index">Volver</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
